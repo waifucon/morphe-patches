@@ -494,6 +494,14 @@ val sponsorBlockPatch = patch(
             }
         }
 
+        // Keep the thumbnails of the original chapters, to show them in the chapter list of combined chapters.
+        ChapterListConstructorFingerprint.let {
+            it.method.addInstruction(
+                it.instructionMatches.first().index + 1,
+                "invoke-static { p0, p2 }, $EXTENSION_SPONSORBLOCK_CHAPTERS_CLASS->setChapterThumbnails(Ljava/lang/Object;Ljava/util/List;)V"
+            )
+        }
+
         ChapterTitleControllerFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches[1].index
